@@ -1,7 +1,5 @@
 # 🚀 Basic gRPC Service in Elixir
 
-<div align="center">
-
 ![Elixir](https://img.shields.io/badge/Elixir-4B275F?style=for-the-badge&logo=elixir&logoColor=white)
 ![gRPC](https://img.shields.io/badge/gRPC-00ADD8?style=for-the-badge&logo=grpc&logoColor=white)
 ![Protocol Buffers](https://img.shields.io/badge/Protobuf-336791?style=for-the-badge&logo=protocol-buffers&logoColor=white)
@@ -15,8 +13,6 @@
 [![Buf](https://img.shields.io/badge/Buf-CLI-blueviolet?style=flat-square)](https://buf.build)
 
 *A delightful demonstration of gRPC services in Elixir, featuring ELIZA, the classic psychotherapist chatbot from the 1960s! 🤖*
-
-</div>
 
 ## 🌟 What's This All About?
 
