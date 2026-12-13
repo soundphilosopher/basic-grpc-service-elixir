@@ -1,0 +1,83 @@
+[tools]
+erlang = "27"
+elixir = "1.17-otp-27"
+buf = "latest"
+mkcert = "latest"
+grpcurl = "latest"
+
+# ---------------------------------------------------------------------------
+# Setup
+# ---------------------------------------------------------------------------
+
+[tasks.setup]
+description = "Set up the project: deps, protoc plugin, TLS certs, compile"
+depends = ["setup:deps", "setup:protoc-gen-elixir", "setup:certs"]
+run = "mix compile"
+
+[tasks."setup:deps"]
+description = "Install Hex/Rebar and fetch mix dependencies"
+run = [
+  "mix local.hex --force --if-missing",
+  "mix local.rebar --force --if-missing",
+  "mix deps.get",
+]
+
+[tasks."setup:protoc-gen-elixir"]
+description = "Install the protoc-gen-elixir plugin (matching protobuf in mix.lock)"
+run = """
+version=$(grep -oE '"protobuf": \\{:hex, :protobuf, "[^"]+"' mix.lock | grep -oE '[0-9]+\\.[0-9]+\\.[0-9]+')
+mix escript.install hex protobuf "${version}" --force
+"""
+
+[tasks."setup:certs"]
+description = "Install the local CA and generate TLS certs in priv/certs"
+outputs = ["priv/certs/local.crt", "priv/certs/local.key"]
+run = [
+  "mkcert -install",
+  "mkdir -p priv/certs",
+  "mkcert -cert-file priv/certs/local.crt -key-file priv/certs/local.key localhost 127.0.0.1 ::1",
+]
+
+# ---------------------------------------------------------------------------
+# Protobuf
+# ---------------------------------------------------------------------------
+
+[tasks."proto:lint"]
+description = "Lint proto files"
+run = "buf lint"
+
+[tasks."proto:format"]
+description = "Format proto files in place"
+run = "buf format -w"
+
+[tasks."proto:breaking"]
+description = "Check for breaking proto changes against main"
+run = "buf breaking --against '.git#branch=main'"
+
+[tasks."proto:generate"]
+description = "Generate Elixir code from proto files into lib/sdk"
+run = "buf generate"
+
+# ---------------------------------------------------------------------------
+# Run
+# ---------------------------------------------------------------------------
+
+[tasks.run]
+description = "Start the gRPC server on https://127.0.0.1:9443"
+depends = ["setup:certs"]
+run = "mix run --no-halt"
+
+[tasks.iex]
+description = "Start the gRPC server inside an IEx session"
+depends = ["setup:certs"]
+run = "iex -S mix"
+raw = true
+
+[tasks.test]
+description = "Run the test suite"
+run = "mix test"
+
+[tasks.format]
+description = "Format Elixir and proto sources"
+depends = ["proto:format"]
+run = "mix format"

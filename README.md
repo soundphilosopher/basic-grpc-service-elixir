@@ -29,6 +29,41 @@ Ever wanted to build a gRPC service in Elixir? Ever wanted to chat with ELIZA? E
 
 ## 🎮 Quick Start
 
+### ⚡ Fast Track with mise
+
+If you have [mise](https://mise.jdx.dev) installed, it takes care of the whole toolchain (Erlang, Elixir, Buf, mkcert, grpcurl) and the setup steps below:
+
+```bash
+# Trust the project config and install the toolchain
+mise trust
+mise install
+
+# Fetch deps, install protoc-gen-elixir, generate TLS certs and compile
+mise run setup
+
+# Start the server on https://127.0.0.1:9443
+mise run run
+```
+
+Run `mise tasks` to see everything that's available:
+
+| Task | Description |
+|---|---|
+| `setup` | Full project setup (runs all `setup:*` tasks, then compiles) |
+| `setup:deps` | Install Hex/Rebar and fetch mix dependencies |
+| `setup:protoc-gen-elixir` | Install `protoc-gen-elixir` matching the `protobuf` version in `mix.lock` |
+| `setup:certs` | Install the local CA and generate `priv/certs/local.{crt,key}` (skipped if present) |
+| `run` | Start the gRPC server |
+| `iex` | Start the gRPC server inside an IEx session |
+| `proto:lint` | Lint proto files with Buf |
+| `proto:format` | Format proto files in place |
+| `proto:breaking` | Check for breaking proto changes against `main` |
+| `proto:generate` | Generate Elixir code into `lib/sdk` |
+| `test` | Run the test suite |
+| `format` | Format Elixir and proto sources |
+
+Prefer doing it by hand? Read on. 👇
+
 ### Prerequisites
 
 - Elixir ~> 1.17
