@@ -4,6 +4,10 @@ modules:
     lint:
       use:
         - STANDARD
+      ignore:
+        # Vendored upstream gRPC health spec; renaming to satisfy lint would
+        # break compatibility with standard health-check clients.
+        - priv/proto/grpc/health/v1/health.proto
     breaking:
       use:
         - FILE

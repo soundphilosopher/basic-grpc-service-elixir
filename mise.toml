@@ -56,6 +56,7 @@ run = "buf breaking --against '.git#branch=main'"
 
 [tasks."proto:generate"]
 description = "Generate Elixir code from proto files into lib/sdk"
+depends = ["proto:lint"]
 run = "buf generate"
 
 # ---------------------------------------------------------------------------
